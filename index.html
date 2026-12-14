@@ -338,16 +338,27 @@
 
   /* Edad primero */
   .age-picker{margin-bottom:14px;}
-  .age-q{margin:0 0 8px;font-weight:800;font-size:.92rem;color:var(--ink);}
-  .age-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
-  .age-chip{
-    flex:none;min-width:44px;min-height:40px;padding:6px 12px;border-radius:999px;cursor:pointer;
-    font-family:'Nunito',sans-serif;font-weight:800;font-size:.86rem;color:var(--ink-soft);
-    background:var(--surface);border:1.5px solid var(--border);
+  .age-q{margin:0 0 10px;font-weight:800;font-size:.95rem;color:var(--ink);}
+  .stage-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;}
+  .stage-card{
+    display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;cursor:pointer;
+    min-height:96px;padding:12px 8px;border-radius:16px;background:var(--surface);border:1.5px solid var(--border);
+    font-family:'Nunito',sans-serif;color:var(--ink);transition:border-color .15s ease,background .15s ease,transform .15s ease;
   }
-  .age-chip.all{padding:6px 14px;}
-  .age-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
-  .age-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .stage-card:hover{border-color:var(--blue);}
+  .stage-card .stage-emoji{font-size:1.6rem;line-height:1.1;}
+  .stage-card .stage-label{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.05rem;line-height:1.2;}
+  .stage-card .stage-range{font-size:.8rem;font-weight:700;color:var(--ink-soft);}
+  .stage-card.active{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px);}
+  .stage-card.active .stage-range{color:rgba(255,255,255,.85);}
+  .stage-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+  .stage-all{
+    margin-top:8px;border:0;background:none;padding:6px 0;min-height:40px;cursor:pointer;
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:.86rem;color:var(--blue);text-decoration:underline;text-underline-offset:3px;
+  }
+  .stage-all[hidden]{display:none;}
+  .stage-all:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  @media (max-width:380px){.stage-card{min-height:88px;padding:10px 4px;}.stage-card .stage-label{font-size:.95rem;}.stage-card .stage-range{font-size:.74rem;}}
   .age-note{margin:0 0 14px;font-size:.86rem;color:var(--ink-soft);font-weight:700;}
   .catalog-divider{grid-column:1 / -1;margin:10px 0 -4px;font-weight:800;font-size:.86rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;}
   .catalog-card.dim{opacity:.62;}
@@ -760,8 +771,8 @@
       Oasis<span class="dot">Academias</span>
     </a>
     <ul class="nav-links">
-      <li><a href="#galeria">Galería</a></li>
       <li><a href="#talleres">Talleres</a></li>
+      <li><a href="#galeria">Galería</a></li>
       <li><a href="#faq">Preguntas</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -776,8 +787,8 @@
   </div>
   <div class="nav-mobile" id="nav-mobile">
     <ul>
-      <li><a href="#galeria">Galería</a></li>
       <li><a href="#talleres">Talleres</a></li>
+      <li><a href="#galeria">Galería</a></li>
       <li><a href="#faq">Preguntas</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -830,26 +841,6 @@
     </div>
   </section>
 
-  <!-- GALERIA -->
-  <section id="galeria">
-    <div class="wrap">
-      <div class="section-head" style="margin-inline:auto;text-align:center">
-        <div class="eyebrow" style="justify-content:center">Galería</div>
-        <h2>Así se vive un día en OASIS</h2>
-        <p>Del jardín a la pasarela: así cerramos cada temporada en nuestras ceremonias de clausura.</p>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo1.jpg" alt="Desfile infantil en la ceremonia de clausura de OASIS, sobre alfombra roja"></div>
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo2.jpg" alt="Niñas posando bajo un arco floral en el jardín de OASIS"></div>
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo6.jpg" alt="Pareja de alumnos bailando marinera en la ceremonia de OASIS"></div>
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo4.jpg" alt="Alumna bailando marinera con traje tradicional celeste en OASIS"></div>
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo5.jpg" alt="Alumna desfilando sobre alfombra roja en la ceremonia de OASIS"></div>
-        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo3.jpg" alt="Grupo de alumnas bailando una coreografía de baile moderno en OASIS"></div>
-      </div>
-      <p class="gallery-caption">Fotos de temporadas anteriores — Oasis Academias Arequipa</p>
-    </div>
-  </section>
-
   <!-- TALLERES -->
   <section class="programs" id="talleres">
     <div class="wrap">
@@ -869,8 +860,9 @@
           <p>Talleres pensados para aprender, crear y divertirse. Toca "Agregar" para sumarlo a tu reserva, o la foto para ver los detalles.</p>
         </div>
         <div class="age-picker">
-          <p class="age-q" id="age-q">¿Qué edad tiene tu hij@?</p>
-          <div class="age-chips" id="age-chips" role="group" aria-labelledby="age-q"></div>
+          <p class="age-q" id="age-q">¿Para quién es?</p>
+          <div class="stage-cards" id="stage-cards" role="group" aria-labelledby="age-q"></div>
+          <button type="button" class="stage-all" id="stage-all" hidden>Ver todos los talleres</button>
         </div>
         <p class="age-note" id="age-note" aria-live="polite" hidden></p>
         <div class="category-pills" id="category-pills"></div>
@@ -972,6 +964,26 @@
           <a class="btn btn-primary" href="#top">Ir al inicio</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-head" style="margin-inline:auto;text-align:center">
+        <div class="eyebrow" style="justify-content:center">Galería</div>
+        <h2>Así se vive un día en OASIS</h2>
+        <p>Del jardín a la pasarela: así cerramos cada temporada en nuestras ceremonias de clausura.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo1.jpg" alt="Desfile infantil en la ceremonia de clausura de OASIS, sobre alfombra roja"></div>
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo2.jpg" alt="Niñas posando bajo un arco floral en el jardín de OASIS"></div>
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo6.jpg" alt="Pareja de alumnos bailando marinera en la ceremonia de OASIS"></div>
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo4.jpg" alt="Alumna bailando marinera con traje tradicional celeste en OASIS"></div>
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo5.jpg" alt="Alumna desfilando sobre alfombra roja en la ceremonia de OASIS"></div>
+        <div class="gallery-item"><div class="img-skeleton" aria-hidden="true"></div><img src="assets/photo3.jpg" alt="Grupo de alumnas bailando una coreografía de baile moderno en OASIS"></div>
+      </div>
+      <p class="gallery-caption">Fotos de temporadas anteriores — Oasis Academias Arequipa</p>
     </div>
   </section>
 
@@ -1389,30 +1401,50 @@
   ];
 
   var selected = new Set();   // keys elegidos: nombre del taller, o "Nombre::variantKey"
-  var childAge = null;        // edad elegida en "¿Qué edad tiene tu hij@?" (opcional)
-  try{
-    var storedAge = parseInt(sessionStorage.getItem('oasis-age') || '', 10);
-    if(storedAge >= 1 && storedAge <= 15) childAge = storedAge;
-  }catch(e){}
+  // Etapas de "¿Para quién es?": coinciden con los grupos reales de los talleres.
+  var STAGES = [
+    {id:'bebes',   label:'Bebés',   emoji:'👶', min:1, max:3},
+    {id:'ninos',   label:'Niños',   emoji:'🧒', min:5, max:8},
+    {id:'grandes', label:'Grandes', emoji:'🧑', min:9, max:15}
+  ];
+  function stageById(id){ return STAGES.filter(function(st){ return st.id === id; })[0] || null; }
+  // Etapa para una edad exacta (la más cercana si cae entre dos etapas, p. ej. 4 años).
+  function stageForAge(n){
+    var best = null, bestDist = Infinity;
+    STAGES.forEach(function(st){
+      var d = n < st.min ? st.min - n : (n > st.max ? n - st.max : 0);
+      if(d <= bestDist){ best = st; bestDist = d; } // en empate, la etapa mayor
+    });
+    return best;
+  }
+  var childAge = null;        // etapa elegida en "¿Para quién es?" (opcional)
+  try{ childAge = stageById(sessionStorage.getItem('oasis-etapa')); }catch(e){}
 
   // "8 – 15 años" -> [8, 15]
   function ageRange(age){
     var m = String(age || '').match(/(\d+)\s*[–-]\s*(\d+)/);
     return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : null;
   }
-  function ageFits(age, n){
+  // x es una edad exacta (número) o una etapa ({min, max}).
+  function ageFits(age, x){
     var r = ageRange(age);
-    return !!r && n >= r[0] && n <= r[1];
+    if(!r || x == null) return false;
+    if(typeof x === 'number') return x >= r[0] && x <= r[1];
+    // Con una etapa: el taller debe cubrir al menos la mitad de sus edades
+    // (así "Niños 5 – 8" no recomienda un taller de 8 – 15 por coincidir solo en los 8).
+    var overlap = Math.min(r[1], x.max) - Math.max(r[0], x.min) + 1;
+    return overlap * 2 >= (x.max - x.min + 1);
   }
-  // Variante que corresponde a una edad (la primera que encaja).
-  function variantForAge(t, n){
-    if(!t || !t.variants || n == null) return null;
-    return t.variants.filter(function(v){ return ageFits(v.age, n); })[0] || null;
+  // Variante que corresponde: solo si exactamente una encaja (con una etapa pueden encajar varias).
+  function variantForAge(t, x){
+    if(!t || !t.variants || x == null) return null;
+    var fits = t.variants.filter(function(v){ return ageFits(v.age, x); });
+    return fits.length === 1 ? fits[0] : null;
   }
-  function tallerFitsAge(t, n){
-    if(n == null) return true;
-    if(t.variants) return !!variantForAge(t, n);
-    return ageFits(t.age, n);
+  function tallerFitsAge(t, x){
+    if(x == null) return true;
+    if(t.variants) return t.variants.some(function(v){ return ageFits(v.age, x); });
+    return ageFits(t.age, x);
   }
   var activeCategory = 'todos';
   var fichaName = null;       // taller cuya ficha está abierta
@@ -1479,49 +1511,59 @@
     return fieldVal('f-parent-phone').replace(/\D/g, '').length >= 6;
   }
 
-  // ---------- Paso 1: Edad primero ----------
+  // ---------- Paso 1: ¿Para quién es? ----------
   function renderAgeChips(){
-    var box = document.getElementById('age-chips');
+    var box = document.getElementById('stage-cards');
     if(!box) return;
-    var html = '';
-    for(var n = 1; n <= 15; n++){
-      html += '<button type="button" class="age-chip' + (childAge === n ? ' active' : '') + '" data-age="' + n + '" aria-pressed="' + (childAge === n) + '" aria-label="' + n + (n === 1 ? ' año' : ' años') + '">' + n + '</button>';
-    }
-    html += '<button type="button" class="age-chip all' + (childAge == null ? ' active' : '') + '" data-age="" aria-pressed="' + (childAge == null) + '">Ver todos</button>';
-    box.innerHTML = html;
-    Array.prototype.slice.call(box.querySelectorAll('.age-chip')).forEach(function(btn){
+    box.innerHTML = STAGES.map(function(st){
+      var on = childAge && childAge.id === st.id;
+      return '<button type="button" class="stage-card' + (on ? ' active' : '') + '" data-stage="' + st.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="stage-emoji" aria-hidden="true">' + st.emoji + '</span>' +
+        '<span class="stage-label">' + st.label + '</span>' +
+        '<span class="stage-range">' + st.min + ' – ' + st.max + ' años</span>' +
+      '</button>';
+    }).join('');
+    Array.prototype.slice.call(box.querySelectorAll('.stage-card')).forEach(function(btn){
       btn.addEventListener('click', function(){
-        var raw = btn.getAttribute('data-age');
-        setChildAge(raw ? parseInt(raw, 10) : null, true);
-        var again = box.querySelector('[data-age="' + raw + '"]');
+        var id = btn.getAttribute('data-stage');
+        // Tocar otra vez la etapa elegida la quita.
+        setChildAge(childAge && childAge.id === id ? null : stageById(id), true);
+        var again = box.querySelector('[data-stage="' + id + '"]');
         if(again) again.focus();
       });
     });
+    var all = document.getElementById('stage-all');
+    if(all) all.hidden = !childAge;
     var note = document.getElementById('age-note');
     if(note){
-      if(childAge == null){ note.hidden = true; }
+      if(!childAge){ note.hidden = true; }
       else {
         var count = TALLERES.filter(function(t){ return t.active && tallerFitsAge(t, childAge); }).length;
         note.hidden = false;
         note.textContent = count
-          ? 'Para ' + childAge + (childAge === 1 ? ' año' : ' años') + ' te recomendamos ' + count + (count === 1 ? ' taller' : ' talleres') + '. Los verás primero.'
-          : 'No tenemos talleres para ' + childAge + (childAge === 1 ? ' año' : ' años') + ' por ahora. Escríbenos por WhatsApp y te contamos.';
+          ? 'Para ' + childAge.label.toLowerCase() + ' de ' + childAge.min + ' a ' + childAge.max + ' años te recomendamos ' + count + (count === 1 ? ' taller' : ' talleres') + '. Los verás primero.'
+          : 'Por ahora no tenemos talleres para esta edad. Escríbenos por WhatsApp y te contamos.';
       }
     }
   }
 
-  function setChildAge(n, fromUser){
-    childAge = (n >= 1 && n <= 15) ? n : null;
+  function setChildAge(stage, fromUser){
+    childAge = stage || null;
     try{
-      if(childAge == null) sessionStorage.removeItem('oasis-age');
-      else sessionStorage.setItem('oasis-age', String(childAge));
+      if(!childAge) sessionStorage.removeItem('oasis-etapa');
+      else sessionStorage.setItem('oasis-etapa', childAge.id);
+      sessionStorage.removeItem('oasis-age'); // versión anterior (edad exacta)
     }catch(e){}
-    var ageInput = document.getElementById('f-child-age');
-    if(childAge != null && ageInput && !ageInput.value && !ageInput.readOnly) ageInput.value = String(childAge);
-    if(fromUser && childAge != null) track('elige_edad', { source: String(childAge) });
+    if(fromUser && childAge) track('elige_edad', { source: childAge.id });
     renderAgeChips();
     renderCatalog();
   }
+
+  document.getElementById('stage-all').addEventListener('click', function(){
+    setChildAge(null, true);
+    var first = document.querySelector('#stage-cards .stage-card');
+    if(first) first.focus();
+  });
 
   // ---------- Paso 1: Catálogo ----------
   function renderCategoryPills(){
@@ -2267,11 +2309,11 @@
     var params;
     try{ params = new URLSearchParams(window.location.search || ''); }catch(e){ return; }
     var edad = parseInt(params.get('edad') || '', 10);
-    if(edad >= 1 && edad <= 15) setChildAge(edad, false);
+    if(edad >= 1 && edad <= 15) setChildAge(stageForAge(edad), false);
     var match = findBySlug(params.get('taller'));
     if(!match || !match.taller.active) return;
     var t = match.taller;
-    var v = match.variant || variantForAge(t, edad >= 1 ? edad : childAge);
+    var v = match.variant || variantForAge(t, (edad >= 1 && edad <= 15) ? edad : childAge);
     var key = t.variants ? (v ? t.name + '::' + v.key : null) : t.name;
     var entry = key ? resolveEntry(key) : null;
     track('enlace_taller', { taller: entry ? entry.displayName : t.name });
@@ -2393,10 +2435,6 @@
   }
 
   // ---------- Inicialización ----------
-  if(childAge != null){
-    var ageInit = document.getElementById('f-child-age');
-    if(ageInit && !ageInit.value) ageInit.value = String(childAge);
-  }
   renderAgeChips();
   renderCategoryPills();
   renderCatalog();
