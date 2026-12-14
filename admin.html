@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel de reservas — OASIS</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
@@ -7,54 +10,71 @@
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--sand);color:var(--ink);font-family:-apple-system,'Nunito',system-ui,sans-serif;font-size:15px;line-height:1.5;}
-  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px;}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 60px;}
   h1{font-size:1.5rem;margin:0 0 4px;}
   p.sub{color:var(--ink-faint);margin:0 0 28px;font-size:.92rem;}
   .gate{max-width:320px;margin:80px auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;}
   .gate input{width:100%;box-sizing:border-box;font-size:1rem;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);margin:14px 0;}
   .gate button, .btn{
-    background:var(--magenta);color:#fff;border:none;border-radius:999px;
+    width:100%;background:var(--magenta);color:#fff;border:none;border-radius:999px;
     padding:12px;font-weight:800;font-size:.95rem;cursor:pointer;font-family:inherit;
   }
-  .gate button{width:100%;}
-  .btn:disabled{opacity:.5;cursor:not-allowed;}
   .gate .err{color:var(--magenta-deep);font-size:.84rem;font-weight:700;min-height:18px;margin-top:4px;}
   table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--border);font-size:.86rem;}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
   th{background:var(--sand);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
   tr:last-child td{border-bottom:none;}
-  select.status-select{
-    font-family:inherit;font-size:.8rem;font-weight:800;padding:5px 8px;border-radius:999px;
-    border:1.5px solid var(--border);background:var(--sand);color:var(--ink-soft);cursor:pointer;
-  }
-  select.status-select.pagado{background:#EAF6EE;color:#2B6B42;border-color:#BFE3CB;}
-  select.status-select.pendiente{background:#FFF3E0;color:#B5700E;border-color:#F3DCA8;}
-  select.status-select.cancelado{background:#FFE7E2;color:#C4432E;border-color:#F5C4B8;}
-  select.status-select.solicitado{background:#EAF1FF;color:#1A56E8;border-color:#C6D7FA;}
-  select.status-select[disabled]{opacity:.5;cursor:wait;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:800;}
+  .badge.pagado{background:#EAF6EE;color:#2B6B42;}
+  .badge.pendiente{background:#FFF3E0;color:#B5700E;}
+  .badge.cancelado{background:#FFE7E2;color:#C4432E;}
+  .badge.por_confirmar{background:#FFE08A;color:#7A4A00;}
+  [hidden]{display:none !important;}
+  tr.to-confirm td{background:#FFFAEB;}
+  .pay-info{margin-top:8px;font-size:.8rem;color:var(--ink-soft);}
+  .pay-actions{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .act{border:1.5px solid var(--border);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.78rem;cursor:pointer;font-family:inherit;}
+  .act.ok{background:var(--leaf);border-color:var(--leaf);color:#fff;}
+  .act.no{border-color:#C4432E;color:#C4432E;}
+  .act:disabled{opacity:.55;cursor:not-allowed;}
+  .reject-ask{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;font-weight:700;width:100%;}
+  .act-err{margin:0;width:100%;color:var(--magenta-deep);font-size:.8rem;font-weight:700;}
   .empty{text-align:center;color:var(--ink-faint);padding:40px 0;}
-  .reload{background:none;border:1.5px solid var(--border);color:var(--ink-soft);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit;}
-  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .reload{background:none;border:1.5px solid var(--border);color:var(--ink-soft);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit;margin-bottom:16px;}
+  .funnel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:20px;}
+  .funnel summary{font-weight:800;cursor:pointer;padding:6px 0;}
+  .funnel summary:focus-visible, .funnel select:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .funnel-head{display:flex;align-items:center;gap:8px;margin:10px 0 14px;font-size:.84rem;color:var(--ink-soft);font-weight:700;}
+  .funnel-head select{font:inherit;min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);}
+  .f-step{margin-bottom:12px;}
+  .f-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:.86rem;}
+  .f-top .f-num{color:var(--ink-soft);}
+  .f-top .f-num strong{color:var(--ink);}
+  .f-track{height:14px;background:var(--sand);border-radius:999px;overflow:hidden;margin-top:4px;}
+  .f-fill{height:100%;background:var(--blue);border-radius:999px;}
+  .f-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px;}
+  .f-card{border:1px solid var(--border);border-radius:12px;padding:12px;font-size:.84rem;min-width:0;}
+  .f-card h2{margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);}
+  .f-card ol{list-style:none;margin:0;padding:0;}
+  .f-card li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;}
+  .f-card li span:first-child{min-width:0;overflow-wrap:anywhere;}
+  .f-card li span:last-child{font-weight:800;flex:none;}
+  .f-card .f-big{font-size:1.5rem;font-weight:800;line-height:1.2;}
+  .f-card .f-none{color:var(--ink-faint);margin:0;}
+  .f-empty{color:var(--ink-faint);margin:6px 0 4px;}
+  .ref-code{display:inline-block;margin-top:2px;font-size:.76rem;font-weight:800;letter-spacing:.06em;color:var(--ink-soft);}
+  .search{width:100%;font:inherit;min-height:42px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);margin-bottom:14px;}
+  .search:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .act.del{border-color:transparent;color:var(--ink-faint);background:none;text-decoration:underline;}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .links{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:20px;}
+  .links summary{font-weight:800;cursor:pointer;padding:6px 0;}
+  .links summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+  .links p.hint{font-size:.84rem;color:var(--ink-soft);margin:8px 0 12px;}
+  .link-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--border);font-size:.86rem;}
+  .link-row strong{flex:1 1 180px;min-width:0;}
+  .link-row code{flex:1 1 100%;order:3;font-size:.78rem;color:var(--ink-soft);overflow-wrap:anywhere;}
   .taller-tags span{display:inline-block;background:var(--sand);border:1px solid var(--border);border-radius:999px;padding:2px 8px;font-size:.76rem;margin:0 4px 4px 0;}
-  .settings-card{
-    background:var(--surface);border:1px solid var(--border);border-radius:14px;
-    padding:18px 20px;margin-bottom:24px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;
-  }
-  .settings-card .field{display:flex;flex-direction:column;gap:6px;}
-  .settings-card label{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);font-weight:800;}
-  .settings-card input[type="date"]{
-    font-family:inherit;font-size:.92rem;padding:9px 10px;border-radius:10px;border:1.5px solid var(--border);
-  }
-  .settings-card .hint{color:var(--ink-faint);font-size:.82rem;margin:0;flex:1 1 220px;}
-  .save-msg{font-size:.82rem;font-weight:700;min-height:18px;}
-  .save-msg.ok{color:#2B6B42;}
-  .save-msg.err{color:var(--magenta-deep);}
-  .delete-btn{
-    background:none;border:1.5px solid var(--border);color:var(--magenta-deep);border-radius:999px;
-    padding:6px 12px;font-weight:800;font-size:.78rem;cursor:pointer;font-family:inherit;
-  }
-  .delete-btn:hover{background:#FFE7E2;border-color:#F5C4B8;}
-  .delete-btn:disabled{opacity:.5;cursor:wait;}
 </style>
 
 <div id="gate" class="gate">
@@ -68,20 +88,25 @@
 <div id="panel" class="wrap" hidden>
   <h1>Reservas — OASIS Academias</h1>
   <p class="sub" id="count"></p>
-
-  <div class="settings-card">
-    <div class="field">
-      <label for="classStartDate">Fecha de inicio de clases</label>
-      <input type="date" id="classStartDate">
+  <button type="button" class="reload" id="reload">Actualizar</button>
+  <details class="funnel" id="funnel" open>
+    <summary>Embudo de reserva</summary>
+    <div class="funnel-head">
+      <label for="funnel-days">Periodo</label>
+      <select id="funnel-days">
+        <option value="7">Últimos 7 días</option>
+        <option value="30" selected>Últimos 30 días</option>
+        <option value="90">Últimos 90 días</option>
+      </select>
     </div>
-    <button type="button" class="btn" id="saveSettings">Guardar fecha</button>
-    <p class="hint">El recordatorio de saldo se envía automáticamente 7 días antes de esta fecha.</p>
-    <p class="save-msg" id="settingsMsg"></p>
-  </div>
-
-  <div class="toolbar">
-    <button type="button" class="reload" id="reload">Actualizar</button>
-  </div>
+    <div id="funnel-body" aria-live="polite"></div>
+  </details>
+  <details class="links" id="links">
+    <summary>Enlaces para compartir</summary>
+    <p class="hint">"Ver taller" abre la ficha del taller. "Reservar directo" lo agrega y abre "Tu reserva". Puedes añadir <b>&amp;edad=7</b> al final para elegir el grupo por edad.</p>
+    <div id="links-body"></div>
+  </details>
+  <input type="search" class="search" id="search" placeholder="Buscar por código de reserva, nombre o WhatsApp" aria-label="Buscar reservas">
   <div id="content"></div>
 </div>
 
@@ -94,11 +119,15 @@
   var errEl = document.getElementById('err');
   var content = document.getElementById('content');
   var countEl = document.getElementById('count');
-  var classStartDateInput = document.getElementById('classStartDate');
-  var saveSettingsBtn = document.getElementById('saveSettings');
-  var settingsMsg = document.getElementById('settingsMsg');
+  var currentSecret = '';
+  var STATUS_LABELS = {pendiente:'Pendiente', por_confirmar:'Por confirmar', pagado:'Pagado', cancelado:'Cancelado'};
 
-  var currentSecret = null;
+  // Todo dato que viene de la base de datos pasa por aquí antes de ir a innerHTML.
+  function escapeHtml(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
 
   function fmtDate(iso){
     try{
@@ -107,140 +136,264 @@
     }catch(e){ return iso; }
   }
 
-  function showMsg(el, text, isError){
-    el.textContent = text;
-    el.className = 'save-msg ' + (isError ? 'err' : 'ok');
-    setTimeout(function(){
-      if(el.textContent === text) el.textContent = '';
-    }, 3000);
+  var allReservations = [];
+  function refCode(id){ return String(id || '').replace(/-/g, '').slice(0, 8).toUpperCase(); }
+  function matchesSearch(r, q){
+    if(!q) return true;
+    var hay = [refCode(r.id), r.child_name, r.parent_name, r.parent_phone, r.parent_email, r.yape_operation_code]
+      .map(function(x){ return String(x || '').toLowerCase(); }).join(' ');
+    var digits = q.replace(/\D/g, '');
+    return hay.indexOf(q) !== -1 || (digits.length >= 4 && String(r.parent_phone || '').replace(/\D/g, '').indexOf(digits) !== -1);
   }
-
-  function postAction(payload){
-    return fetch(FUNC_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-secret': currentSecret },
-      body: JSON.stringify(payload)
-    }).then(function(res){
-      return res.json().then(function(data){
-        if(!res.ok || data.error) throw new Error(data.error || ('Error ' + res.status));
-        return data;
-      });
-    });
+  function renderFiltered(){
+    var q = (document.getElementById('search').value || '').trim().toLowerCase();
+    render(allReservations.filter(function(r){ return matchesSearch(r, q); }), !!q);
   }
+  document.getElementById('search').addEventListener('input', renderFiltered);
 
-  function statusSelect(reservationId, field, value, options){
-    var select = document.createElement('select');
-    select.className = 'status-select ' + value;
-    options.forEach(function(opt){
-      var o = document.createElement('option');
-      o.value = opt;
-      o.textContent = opt.charAt(0).toUpperCase() + opt.slice(1);
-      if(opt === value) o.selected = true;
-      select.appendChild(o);
-    });
-    select.addEventListener('change', function(){
-      var newValue = select.value;
-      var previous = value;
-      select.disabled = true;
-      postAction({ action: 'update_status', reservation_id: reservationId, field: field, value: newValue })
-        .then(function(){
-          select.className = 'status-select ' + newValue;
-          value = newValue;
-        })
-        .catch(function(err){
-          select.value = previous;
-          alert('No se pudo actualizar: ' + err.message);
-        })
-        .finally(function(){
-          select.disabled = false;
-        });
-    });
-    return select;
-  }
-
-  function render(reservations){
+  function render(reservations, filtering){
     if(!reservations.length){
+      if(filtering){
+        content.innerHTML = '<p class="empty">Ninguna reserva coincide con la búsqueda.</p>';
+        return;
+      }
       content.innerHTML = '<p class="empty">Todavía no hay reservas.</p>';
       countEl.textContent = '';
       return;
     }
-    countEl.textContent = reservations.length + (reservations.length === 1 ? ' reserva' : ' reservas');
-
-    var table = document.createElement('table');
-    var thead = document.createElement('thead');
-    thead.innerHTML = '<tr><th>Fecha</th><th>Niño/a</th><th>Apoderado</th><th>Talleres</th><th>Monto</th><th>Seña</th><th>Saldo</th><th></th></tr>';
-    table.appendChild(thead);
-    var tbody = document.createElement('tbody');
-
-    reservations.forEach(function(r){
-      var tr = document.createElement('tr');
-
+    var toConfirm = reservations.filter(function(r){ return r.status === 'por_confirmar'; }).length;
+    countEl.textContent = reservations.length + (reservations.length === 1 ? ' reserva' : ' reservas') +
+      (toConfirm ? ' · ' + toConfirm + ' por confirmar' : '');
+    // Las reservas "Por confirmar" van primero; el resto conserva su orden.
+    var ordered = reservations.map(function(r, i){ return { r: r, i: i }; }).sort(function(a, b){
+      var pa = a.r.status === 'por_confirmar' ? 0 : 1;
+      var pb = b.r.status === 'por_confirmar' ? 0 : 1;
+      return (pa - pb) || (a.i - b.i);
+    }).map(function(x){ return x.r; });
+    var rows = ordered.map(function(r){
       var items = (r.reservation_items || []).map(function(it){
-        return '<span>' + it.taller + (it.horario ? ' · ' + it.horario : '') + '</span>';
+        return '<span>' + escapeHtml(it.taller) + (it.horario ? ' · ' + escapeHtml(it.horario) : '') + '</span>';
       }).join('');
-
-      var tdFecha = document.createElement('td');
-      tdFecha.textContent = fmtDate(r.created_at);
-
-      var tdNino = document.createElement('td');
-      tdNino.innerHTML = '<strong>' + (r.child_name || '—') + '</strong>' + (r.child_age ? ' (' + r.child_age + ' a.)' : '');
-
-      var tdApoderado = document.createElement('td');
-      tdApoderado.innerHTML = (r.parent_name || '—') + '<br><span style="color:var(--ink-faint)">' + (r.parent_phone || '') + (r.parent_email ? ' · ' + r.parent_email : '') + '</span>';
-
-      var tdTalleres = document.createElement('td');
-      tdTalleres.className = 'taller-tags';
-      tdTalleres.innerHTML = items || '—';
-
-      var tdMonto = document.createElement('td');
-      tdMonto.innerHTML = 'S/' + r.total + '<br><span style="color:var(--ink-faint)">saldo S/' + r.balance + '</span>';
-
-      var tdStatus = document.createElement('td');
-      tdStatus.appendChild(statusSelect(r.id, 'status', r.status || 'pendiente', ['pendiente', 'pagado', 'cancelado']));
-
-      var tdBalanceStatus = document.createElement('td');
-      tdBalanceStatus.appendChild(statusSelect(r.id, 'balance_status', r.balance_status || 'pendiente', ['pendiente', 'solicitado', 'pagado']));
-
-      var tdActions = document.createElement('td');
-      var deleteBtn = document.createElement('button');
-      deleteBtn.type = 'button';
-      deleteBtn.className = 'delete-btn';
-      deleteBtn.textContent = 'Eliminar';
-      deleteBtn.addEventListener('click', function(){
-        var label = (r.child_name || 'esta reserva');
-        if(!confirm('¿Eliminar la reserva de ' + label + '? Esta acción no se puede deshacer.')) return;
-        deleteBtn.disabled = true;
-        postAction({ action: 'delete_reservation', reservation_id: r.id })
-          .then(function(){
-            tr.remove();
-            var remaining = tbody.querySelectorAll('tr').length;
-            countEl.textContent = remaining + (remaining === 1 ? ' reserva' : ' reservas');
-            if(remaining === 0){
-              content.innerHTML = '<p class="empty">Todavía no hay reservas.</p>';
-            }
-          })
-          .catch(function(err){
-            deleteBtn.disabled = false;
-            alert('No se pudo eliminar: ' + err.message);
-          });
-      });
-      tdActions.appendChild(deleteBtn);
-
-      tr.appendChild(tdFecha);
-      tr.appendChild(tdNino);
-      tr.appendChild(tdApoderado);
-      tr.appendChild(tdTalleres);
-      tr.appendChild(tdMonto);
-      tr.appendChild(tdStatus);
-      tr.appendChild(tdBalanceStatus);
-      tr.appendChild(tdActions);
-      tbody.appendChild(tr);
-    });
-
-    table.appendChild(tbody);
-    content.innerHTML = '';
-    content.appendChild(table);
+      var status = r.status || 'pendiente';
+      var known = Object.prototype.hasOwnProperty.call(STATUS_LABELS, status);
+      var statusCell = '<span class="badge ' + (known ? status : '') + '">' + escapeHtml(known ? STATUS_LABELS[status] : status) + '</span>';
+      if(status === 'por_confirmar'){
+        statusCell +=
+          '<div class="pay-info">Código Yape: <strong>' + escapeHtml(r.yape_operation_code || '—') + '</strong>' +
+            (r.payment_submitted_at ? '<br>Enviado: ' + escapeHtml(fmtDate(r.payment_submitted_at)) : '') + '</div>' +
+          '<div class="pay-actions" data-id="' + escapeHtml(r.id) + '">' +
+            '<button type="button" class="act ok" data-action="confirm_payment">Confirmar pago</button>' +
+            '<button type="button" class="act no" data-action="ask_reject">Rechazar</button>' +
+            '<div class="reject-ask" hidden><span>¿Rechazar este pago?</span>' +
+              '<button type="button" class="act no" data-action="reject_payment">Sí, rechazar</button>' +
+              '<button type="button" class="act" data-action="cancel_reject">Cancelar</button></div>' +
+            '<p class="act-err" hidden></p>' +
+          '</div>';
+      } else if(status === 'pendiente'){
+        statusCell +=
+          '<div class="pay-actions" data-id="' + escapeHtml(r.id) + '">' +
+            '<button type="button" class="act ok" data-action="ask_paid">Marcar pagado (WhatsApp)</button>' +
+            '<div class="reject-ask paid-ask" hidden><span>¿Confirmas que recibiste el pago?</span>' +
+              '<button type="button" class="act ok" data-action="mark_paid">Sí, está pagado</button>' +
+              '<button type="button" class="act" data-action="cancel_paid">Cancelar</button></div>' +
+            '<p class="act-err" hidden></p>' +
+          '</div>';
+      } else if(r.paid_at){
+        statusCell += '<div class="pay-info">Pagado: ' + escapeHtml(fmtDate(r.paid_at)) + '</div>';
+      }
+      statusCell +=
+        '<div class="pay-actions" data-id="' + escapeHtml(r.id) + '">' +
+          '<button type="button" class="act del" data-action="ask_delete">Eliminar</button>' +
+          '<div class="reject-ask del-ask" hidden><span>¿Eliminar esta reserva para siempre?</span>' +
+            '<button type="button" class="act no" data-action="delete_reservation">Sí, eliminar</button>' +
+            '<button type="button" class="act" data-action="cancel_delete">Cancelar</button></div>' +
+          '<p class="act-err" hidden></p>' +
+        '</div>';
+      return '<tr' + (status === 'por_confirmar' ? ' class="to-confirm"' : '') + '>' +
+        '<td>' + escapeHtml(fmtDate(r.created_at)) + '</td>' +
+        '<td><strong>' + escapeHtml(r.child_name || '—') + '</strong>' + (r.child_age != null ? ' (' + escapeHtml(r.child_age) + ' a.)' : '') +
+          '<br><span class="ref-code">' + escapeHtml(refCode(r.id)) + '</span></td>' +
+        '<td>' + (r.parent_name ? escapeHtml(r.parent_name) + '<br>' : '') +
+          '<span style="color:var(--ink-faint)">' + escapeHtml(r.parent_phone || '') + (r.parent_email ? (r.parent_phone ? ' · ' : '') + escapeHtml(r.parent_email) : '') + '</span></td>' +
+        '<td class="taller-tags">' + (items || '—') + '</td>' +
+        '<td>S/' + escapeHtml(r.total) + '</td>' +
+        '<td>' + statusCell + '</td>' +
+      '</tr>';
+    }).join('');
+    content.innerHTML =
+      '<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Niño/a</th><th>Apoderado</th><th>Talleres</th><th>Monto</th><th>Estado</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
   }
+
+  // ---------- Embudo ----------
+  var funnelBody = document.getElementById('funnel-body');
+  var funnelDays = document.getElementById('funnel-days');
+  var funnelSeq = 0;
+  var funnelLoaded = false;
+
+  function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+
+  function funnelListHTML(rows, nameKey, countKey){
+    if(!rows.length) return '<p class="f-none">Sin datos</p>';
+    return '<ol>' + rows.map(function(row){
+      return '<li><span>' + escapeHtml(row[nameKey] || '—') + '</span><span>' + escapeHtml(num(row[countKey])) + '</span></li>';
+    }).join('') + '</ol>';
+  }
+
+  function renderFunnel(funnel){
+    var steps = (funnel && Array.isArray(funnel.steps)) ? funnel.steps : [];
+    var talleres = (funnel && Array.isArray(funnel.talleres_mas_agregados)) ? funnel.talleres_mas_agregados : [];
+    var fuentes = (funnel && Array.isArray(funnel.fuentes)) ? funnel.fuentes : [];
+    var extras = (funnel && Array.isArray(funnel.extras)) ? funnel.extras : [];
+    var ediciones = funnel ? num(funnel.ediciones) : 0;
+    var anySessions = steps.some(function(st){ return num(st.sesiones) > 0; });
+    if(!anySessions && !talleres.length && !fuentes.length && !ediciones){
+      funnelBody.innerHTML = '<p class="f-empty">Aún no hay datos para este periodo</p>';
+      return;
+    }
+    var base = steps.length ? num(steps[0].sesiones) : 0;
+    var bars = steps.map(function(st, i){
+      var n = num(st.sesiones);
+      var width = base > 0 ? Math.max(0, Math.min(100, Math.round(n / base * 100))) : 0;
+      var conv = '';
+      if(i > 0){
+        var prev = num(steps[i - 1].sesiones);
+        conv = ' · ' + (prev > 0 ? Math.round(n / prev * 100) + '%' : '—') + ' del paso anterior';
+      }
+      return '<div class="f-step">' +
+        '<div class="f-top"><span>' + escapeHtml(st.label || st.event || '') + '</span>' +
+          '<span class="f-num"><strong>' + escapeHtml(n) + '</strong> ' + (n === 1 ? 'sesión' : 'sesiones') + escapeHtml(conv) + '</span></div>' +
+        '<div class="f-track"><div class="f-fill" style="width:' + width + '%"></div></div>' +
+      '</div>';
+    }).join('');
+    funnelBody.innerHTML = bars +
+      '<div class="f-cards">' +
+        '<div class="f-card"><h2>Talleres más agregados</h2>' + funnelListHTML(talleres, 'taller', 'sesiones') + '</div>' +
+        '<div class="f-card"><h2>De dónde vienen</h2>' + funnelListHTML(fuentes, 'fuente', 'sesiones') + '</div>' +
+        '<div class="f-card"><h2>Ediciones de reserva</h2><div class="f-big">' + escapeHtml(ediciones) + '</div></div>' +
+        (extras.length ? '<div class="f-card"><h2>Otras acciones (sesiones)</h2>' + funnelListHTML(extras, 'label', 'sesiones') + '</div>' : '') +
+      '</div>';
+  }
+
+  function loadFunnel(){
+    if(!currentSecret) return;
+    var seq = ++funnelSeq;
+    var days = parseInt(funnelDays.value, 10);
+    if(days !== 7 && days !== 90) days = 30;
+    funnelLoaded = true;
+    funnelBody.innerHTML = '<p class="f-empty">Cargando…</p>';
+    fetch(FUNC_URL + '?funnel=1&days=' + days, { headers: { 'x-admin-secret': currentSecret } })
+      .then(function(res){
+        if(!res.ok) throw new Error('No se pudo cargar el embudo (error ' + res.status + ')');
+        return res.json();
+      })
+      .then(function(data){
+        if(seq !== funnelSeq) return;
+        renderFunnel(data && data.funnel);
+      })
+      .catch(function(e){
+        if(seq !== funnelSeq) return;
+        funnelBody.innerHTML = '<p class="f-empty">' + escapeHtml(e && e.message && e.message.indexOf('No se pudo') === 0 ? e.message : 'No se pudo cargar el embudo. Intenta de nuevo.') + '</p>';
+      });
+  }
+  funnelDays.addEventListener('change', loadFunnel);
+
+  // ---------- Enlaces para compartir ----------
+  // Debe coincidir con TALLERES de index.html (nombre y etiqueta de cada grupo).
+  var LINK_TALLERES = [
+    {name:'Marinera'},
+    {name:'Modelaje y Pasarela', variants:['Menores','Mayores']},
+    {name:'Danza', variants:['Menores','Mayores']},
+    {name:'Estimulación Temprana', variants:['1 año','2 años']},
+    {name:'Etiqueta'},
+    {name:'Oratoria'},
+    {name:'Liderazgo y Coach'},
+    {name:'Ajedrez', variants:['Iniciación','Avanzado']}
+  ];
+  function slugify(str){
+    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  var linksRendered = false;
+  function renderLinks(){
+    if(linksRendered) return;
+    linksRendered = true;
+    var base = new URL('./', window.location.href).href;
+    var rows = [];
+    LINK_TALLERES.forEach(function(t){
+      var slugs = [{label: t.name, slug: slugify(t.name)}];
+      (t.variants || []).forEach(function(v){ slugs.push({label: t.name + ' · ' + v, slug: slugify(t.name) + '-' + slugify(v)}); });
+      slugs.forEach(function(x){
+        var view = base + '?taller=' + x.slug;
+        rows.push('<div class="link-row"><strong>' + escapeHtml(x.label) + '</strong>' +
+          '<button type="button" class="act" data-copy="' + escapeHtml(view) + '">Copiar "Ver taller"</button>' +
+          ((t.variants && x.slug === slugify(t.name)) ? '' :
+            '<button type="button" class="act" data-copy="' + escapeHtml(view + '&agregar=1') + '">Copiar "Reservar directo"</button>') +
+          '<code>' + escapeHtml(view) + '</code></div>');
+      });
+    });
+    var body = document.getElementById('links-body');
+    body.innerHTML = rows.join('');
+    body.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('button[data-copy]') : null;
+      if(!btn) return;
+      var text = btn.getAttribute('data-copy');
+      var old = btn.textContent;
+      var done = function(ok){ btn.textContent = ok ? '¡Copiado!' : 'No se pudo copiar'; setTimeout(function(){ btn.textContent = old; }, 1500); };
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+        else done(false);
+      }catch(err){ done(false); }
+    });
+  }
+
+  function setBusy(box, busy){
+    Array.prototype.slice.call(box.querySelectorAll('button')).forEach(function(b){ b.disabled = busy; });
+  }
+
+  function runAction(box, action, id, extra){
+    var err = box.querySelector('.act-err');
+    if(err){ err.hidden = true; err.textContent = ''; }
+    setBusy(box, true);
+    fetch(FUNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-secret': currentSecret },
+      body: JSON.stringify(Object.assign({ action: action, reservation_id: id }, extra || {}))
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    }, function(){
+      throw new Error('No se pudo conectar. Intenta de nuevo.');
+    }).then(function(r){
+      if(!r.ok) throw new Error((r.data && r.data.error) || ('No se pudo completar (error ' + r.status + ')'));
+      return load(currentSecret);
+    }).catch(function(e){
+      setBusy(box, false);
+      if(err){ err.textContent = e.message; err.hidden = false; }
+    });
+  }
+
+  content.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('button[data-action]') : null;
+    if(!btn) return;
+    var box = btn.closest('.pay-actions');
+    if(!box) return;
+    var action = btn.getAttribute('data-action');
+    var ask = box.querySelector('.reject-ask');
+    var mainButtons = Array.prototype.slice.call(box.children).filter(function(el){ return el.tagName === 'BUTTON'; });
+    if(/^(ask|cancel)_(reject|paid|delete)$/.test(action)){
+      var asking = action.indexOf('ask_') === 0;
+      if(ask) ask.hidden = !asking;
+      mainButtons.forEach(function(b){ b.hidden = asking; });
+      return;
+    }
+    if(action === 'mark_paid'){
+      runAction(box, 'update_status', box.getAttribute('data-id'), { field: 'status', value: 'pagado' });
+      return;
+    }
+    runAction(box, action, box.getAttribute('data-id'));
+  });
 
   function load(secret){
     errEl.textContent = '';
@@ -251,14 +404,14 @@
         return res.json();
       })
       .then(function(data){
-        try{ sessionStorage.setItem('oasis-admin-secret', secret); }catch(e){}
         currentSecret = secret;
+        try{ sessionStorage.setItem('oasis-admin-secret', secret); }catch(e){}
         gate.hidden = true;
         panel.hidden = false;
-        render(data.reservations || []);
-        if(data.settings && data.settings.class_start_date){
-          classStartDateInput.value = data.settings.class_start_date;
-        }
+        allReservations = data.reservations || [];
+        renderFiltered();
+        renderLinks();
+        if(!funnelLoaded) loadFunnel();
       })
       .catch(function(err){
         errEl.textContent = err.message;
@@ -274,26 +427,7 @@
     if(e.key === 'Enter') document.getElementById('enter').click();
   });
   document.getElementById('reload').addEventListener('click', function(){
-    if(currentSecret) load(currentSecret);
-  });
-
-  saveSettingsBtn.addEventListener('click', function(){
-    var dateVal = classStartDateInput.value;
-    if(!dateVal){
-      showMsg(settingsMsg, 'Elige una fecha', true);
-      return;
-    }
-    saveSettingsBtn.disabled = true;
-    postAction({ action: 'update_settings', class_start_date: dateVal })
-      .then(function(){
-        showMsg(settingsMsg, 'Guardado', false);
-      })
-      .catch(function(err){
-        showMsg(settingsMsg, err.message, true);
-      })
-      .finally(function(){
-        saveSettingsBtn.disabled = false;
-      });
+    if(currentSecret){ load(currentSecret); loadFunnel(); }
   });
 
   try{
