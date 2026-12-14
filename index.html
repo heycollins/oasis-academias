@@ -2307,7 +2307,11 @@
 
   function handleDeepLink(){
     var params;
-    try{ params = new URLSearchParams(window.location.search || ''); }catch(e){ return; }
+    // Dentro del marco de Lovable (srcDoc) los parámetros están en la página que lo contiene.
+    var search = '';
+    try{ search = (window.parent && window.parent !== window) ? window.parent.location.search : ''; }catch(e){}
+    if(!search){ try{ search = window.location.search; }catch(e){} }
+    try{ params = new URLSearchParams(search || ''); }catch(e){ return; }
     var edad = parseInt(params.get('edad') || '', 10);
     if(edad >= 1 && edad <= 15) setChildAge(stageForAge(edad), false);
     var match = findBySlug(params.get('taller'));

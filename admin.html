@@ -318,7 +318,8 @@
   function renderLinks(){
     if(linksRendered) return;
     linksRendered = true;
-    var base = new URL('./', window.location.href).href;
+    // document.baseURI: dentro del marco de Lovable (srcDoc) es la dirección de la página que lo contiene.
+    var base = new URL('./', document.baseURI).href.split('?')[0];
     var rows = [];
     LINK_TALLERES.forEach(function(t){
       var slugs = [{label: t.name, slug: slugify(t.name)}];
